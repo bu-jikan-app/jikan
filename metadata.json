@@ -1,0 +1,6 @@
+{
+  "name": "勤務時間カリキュレーター",
+  "description": "出勤時間・労働時間・各作業の時間を休憩時間控除後の分数（分）で正確に計算・記録する勤務時間計算アプリ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
