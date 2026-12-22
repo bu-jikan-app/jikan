@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Check, Copy, Download, ExternalLink, RotateCcw } from 'lucide-react';
 
-const SHARED_APP_URL = 'https://bu-jikan.github.io/jikan/';
+const SHARED_APP_URL = 'https://bu-jikan-app.github.io/jikan/';
 
 function getInitialShareUrl(): string {
   if (typeof window !== 'undefined') {
@@ -99,7 +99,7 @@ export function QrShareView() {
     if (!qrDataUrl) return;
     const link = document.createElement('a');
     link.href = qrDataUrl;
-    link.download = '勤務時間カリキュレーター_QRコード.png';
+    link.download = '勤務時間⌚計算_QRコード.png';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -121,7 +121,7 @@ export function QrShareView() {
             <div className="rounded-xl border border-slate-200 bg-white p-4">
               <img
                 src={qrDataUrl}
-                alt="勤務時間カリキュレーターのQRコード"
+                alt="勤務時間⌚計算のQRコード"
                 referrerPolicy="no-referrer"
                 className="h-60 w-60 object-contain"
               />
@@ -133,7 +133,7 @@ export function QrShareView() {
           )}
 
           <p className="mt-4 text-center text-xs font-medium text-slate-700">
-            勤務時間カリキュレーター（御殿場南フォーム対応）
+            勤務時間⌚計算（御殿場南フォーム対応）
           </p>
 
           <button

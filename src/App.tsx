@@ -208,7 +208,7 @@ export default function App() {
             onClick={() => setActiveTab('calculator')}
             className="text-left text-sm font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 sm:text-base focus-visible:outline-2 focus-visible:outline-blue-600"
           >
-            勤務時間カリキュレーター
+            勤務時間⌚計算
           </button>
 
           {/* Zone 2: Clean single-line text navigation links */}
@@ -280,7 +280,7 @@ export default function App() {
         <div className="mb-2.5 sm:mb-6">
           <h1 className="text-base font-bold tracking-tight text-slate-900 text-balance sm:text-2xl">
             {activeTab === 'calculator'
-              ? '勤務時間・作業時間合計の分数計算'
+              ? '勤務時間⌚計算'
               : activeTab === 'history'
                 ? '保存した勤務時間ログ'
                 : '共有用QRコードの作成'}
