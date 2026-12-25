@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Download, Search, Trash2, ArrowUpRight } from 'lucide-react';
-import { SavedWorkRecord, formatHoursAndMinutes } from '../types/workTime';
+import { SavedWorkRecord, formatHoursAndMinutes, formatShortDate } from '../types/workTime';
 
 interface HistoryViewProps {
   records: SavedWorkRecord[];
@@ -23,6 +23,7 @@ export function HistoryView({
     const tasksText = rec.summary.taskBreakdown.map((t) => t.name).join(' ');
     return (
       rec.state.date.toLowerCase().includes(q) ||
+      formatShortDate(rec.state.date).toLowerCase().includes(q) ||
       rec.state.memo.toLowerCase().includes(q) ||
       tasksText.toLowerCase().includes(q)
     );
@@ -185,7 +186,7 @@ export function HistoryView({
                   <tr key={rec.id} className="transition-colors hover:bg-slate-50/70">
                     <td className="px-6 py-3.5 align-top whitespace-nowrap">
                       <div className="font-mono text-sm font-medium text-slate-900 tabular-nums">
-                        {rec.state.date}
+                        {formatShortDate(rec.state.date)}
                       </div>
                       {rec.state.memo && (
                         <div className="mt-0.5 max-w-36 truncate text-xs text-slate-500">
@@ -229,7 +230,7 @@ export function HistoryView({
                         <button
                           type="button"
                           onClick={() => onDeleteRecord(rec.id)}
-                          aria-label={`${rec.state.date}の記録を削除`}
+                          aria-label={`${formatShortDate(rec.state.date)}の記録を削除`}
                           className="flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />

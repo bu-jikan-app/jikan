@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
-import { Check, CheckCircle2, Copy, ExternalLink, Plus, RotateCcw, Save, Trash2 } from 'lucide-react';
+import { Calendar, Check, CheckCircle2, Copy, ExternalLink, Plus, RotateCcw, Save, Trash2 } from 'lucide-react';
 import {
   DEFAULT_TASK_NAMES,
   GOOGLE_FORM_TASK_FIELDS,
@@ -12,6 +12,7 @@ import {
   WorkCalculatorState,
   buildPrefilledGoogleFormUrl,
   formatHoursAndMinutes,
+  formatShortDate,
   timeToMinutes,
 } from '../types/workTime';
 import { TimeInput } from './TimeInput';
@@ -226,15 +227,31 @@ export function CalculatorWorkspace({
                 <label htmlFor="work-date" className="text-xs font-semibold text-slate-800 sm:text-sm">
                   日付
                 </label>
-                <input
-                  id="work-date"
-                  type="date"
-                  value={state.date}
-                  onChange={(e) =>
-                    onChangeState((prev) => ({ ...prev, date: e.target.value }))
-                  }
-                  className="min-h-[46px] w-full rounded-xl border-2 border-slate-300 bg-white px-2.5 py-1.5 font-mono text-base font-bold text-slate-950 tabular-nums outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 sm:px-3 sm:py-2"
-                />
+                <div className="relative flex min-h-[46px] w-full items-center justify-between rounded-xl border-2 border-slate-300 bg-white px-3 py-1.5 transition-colors focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/20">
+                  <span className="font-mono text-xl font-bold text-slate-950 tabular-nums">
+                    {formatShortDate(state.date) || '--/--'}
+                  </span>
+                  <Calendar className="h-5 w-5 shrink-0 text-slate-600" aria-hidden="true" />
+                  <input
+                    id="work-date"
+                    type="date"
+                    value={state.date}
+                    onClick={(e) => {
+                      const input = e.currentTarget as HTMLInputElement & {
+                        showPicker?: () => void;
+                      };
+                      try {
+                        input.showPicker?.();
+                      } catch {
+                        // Ignore unsupported or gesture errors
+                      }
+                    }}
+                    onChange={(e) =>
+                      onChangeState((prev) => ({ ...prev, date: e.target.value }))
+                    }
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                  />
+                </div>
               </div>
 
               <div className="flex min-w-0 flex-col gap-1.5">
@@ -667,7 +684,7 @@ export function CalculatorWorkspace({
           <div className="border-b border-slate-200 px-3.5 py-2.5 sm:px-6 sm:py-4">
             <h2 className="text-sm font-semibold text-slate-900 sm:text-base">計算結果（分数）</h2>
             <p className="mt-0.5 text-[11px] text-slate-500 sm:text-xs">
-              {state.date} · 毎日の休憩 {state.breakMinutes}分を自動控除
+              {formatShortDate(state.date)} · 毎日の休憩 {state.breakMinutes}分を自動控除
             </p>
           </div>
 
@@ -811,7 +828,7 @@ export function CalculatorWorkspace({
                 <div className="flex justify-between gap-2">
                   <span className="text-slate-500">日付 / 氏名</span>
                   <span className="text-slate-900">
-                    {state.date} / {state.fullName.trim() || '（未入力）'}
+                    {formatShortDate(state.date)} / {state.fullName.trim() || '（未入力）'}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">

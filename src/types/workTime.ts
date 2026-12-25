@@ -355,6 +355,12 @@ export function calculateTask(task: TaskItem, breakMinutes: number): TaskCalcula
   };
 }
 
+export function formatShortDate(isoDate: string): string {
+  const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return isoDate;
+  return `${Number(match[2])}/${Number(match[3])}`;
+}
+
 export function formatHoursAndMinutes(totalMinutes: number): string {
   const safe = Math.max(0, Math.round(totalMinutes));
   const h = Math.floor(safe / 60);
@@ -437,7 +443,7 @@ export function buildSummaryCopyText(
     : '作業なし';
 
   const lines: string[] = [
-    `【勤務時間計算】${state.date}`,
+    `【勤務時間計算】${formatShortDate(state.date)}`,
     state.fullName.trim() ? `氏名: ${state.fullName.trim()}` : '',
     `朝礼: ${state.morningMeetingMinutes}分 / 休憩時間: ${state.breakMinutes}分`,
     `勤務時間（休憩控除後）: ${attendance.netMinutes}分（${state.attendanceStart}〜${state.attendanceEnd} / ${attendance.rawMinutes}分 − ${attendance.deductedBreak}分）`,
